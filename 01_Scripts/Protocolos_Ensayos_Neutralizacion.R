@@ -9,8 +9,8 @@ EN <- function(replicas, PPE_obj, PPE_pre, hematocrito,SB, animal, pilon, conejo
     mediototal <- vol_final-iRBC-nRBC
     Suero <- mediototal*(SB/100)
     medio <- mediototal-Suero
-    cambios <- ((150*2)*(SB/100))*replicas+(pilon)
-    mediocambios <- (150*2)*replicas+(pilon) - cambios
+    cambios <- ((150)*(SB/100))*replicas+(pilon)
+    mediocambios <- (150)*replicas+(pilon) - cambios
     Protocolo <- data.frame(
       Solucion = "Volumenes",
       iRBCs = iRBC,
@@ -21,8 +21,8 @@ EN <- function(replicas, PPE_obj, PPE_pre, hematocrito,SB, animal, pilon, conejo
       VolumenFinal = vol_final
     )
     Volumenes <- data.frame(
-      MedioCompletoTotal = mediototal + ((150*2)*replicas)+(pilon),
-      MedioCompletoCambios = ((150*2)*replicas)+(pilon),
+      MedioCompletoTotal = mediototal + ((150)*replicas)+(pilon),
+      MedioCompletoCambios = ((150)*replicas)+(pilon),
       MedioCompletoEnsayo = mediototal,
       MedioM199base = medio+mediocambios,
       SueroProblemaEnsayo = Suero,
@@ -40,10 +40,10 @@ EN <- function(replicas, PPE_obj, PPE_pre, hematocrito,SB, animal, pilon, conejo
     SueroC <- (mediototal*(SB/100))*(conejo/100)
     SueroB <- Suero-SueroC
     medio <- mediototal-Suero
-    cambios <- ((150*2)*(SB/100))*replicas + pilon
+    cambios <- ((150)*(SB/100))*replicas + pilon
     cambiosC <- cambios*(conejo/100)
     cambiosB <- cambios-cambiosC
-    mediocambios <- (150*2)*replicas+(pilon) - cambios
+    mediocambios <- (150)*replicas+(pilon) - cambios
     Protocolo <- data.frame(
       Solucion = "Volumenes",
       iRBCs = iRBC,
@@ -55,8 +55,8 @@ EN <- function(replicas, PPE_obj, PPE_pre, hematocrito,SB, animal, pilon, conejo
       VolumenFinal = vol_final
     )
     Volumenes <- data.frame(
-      MedioCompletoTotal = mediototal + ((150*2)*replicas)+(pilon),
-      MedioCompletoCambios = ((150*2)*replicas)+(pilon),
+      MedioCompletoTotal = mediototal + ((150)*replicas)+(pilon),
+      MedioCompletoCambios = ((150)*replicas)+(pilon),
       MedioCompletoEnsayo = mediototal,
       MedioM199base = medio+mediocambios,
       SueroProblemaEnsayo = SueroC,
@@ -75,14 +75,11 @@ EN <- function(replicas, PPE_obj, PPE_pre, hematocrito,SB, animal, pilon, conejo
   View(Volumenes)
 }
 
-EN(replicas = 5, PPE_obj = 0.2, PPE_pre = 2, hematocrito = 5, 
-   SB = 20, animal = "C", pilon = 20, conejo = 50)
+EN(replicas = 1, PPE_obj = 0.2, PPE_pre = 2.645, hematocrito = 5, 
+   SB = 40, animal = "C", pilon = 20, conejo = 50)
 
-EN(replicas = 5, PPE_obj = 1, PPE_pre = 2, hematocrito = 5, 
+EN(replicas = 3, PPE_obj = 0.2, PPE_pre = 2.645, hematocrito = 5, 
    SB = 20, animal = "V", pilon = 20)
 
-EN(replicas = 4, PPE_obj = 0.2, PPE_pre = 2.5, hematocrito = 5, 
-   SB = 20, animal = "V", pilon = 20)
-
-EN(replicas = 3, PPE_obj = 1, PPE_pre = 2.5, hematocrito = 5, 
+EN(replicas = 5, PPE_obj = 0.2, PPE_pre = 2.645, hematocrito = 5, 
    SB = 20, animal = "V", pilon = 20)
