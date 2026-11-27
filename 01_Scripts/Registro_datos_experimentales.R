@@ -1,15 +1,24 @@
 
-ID = c("C1B3","C1C3",
-         "C1B4","C1C4",
-         "C1B5","C1C5",
-         "C2B2","C2C2","C2B3","C2C3",
-         "C2B4","C2C4","C2B5","C2C5","C3B2","C3C2","C3B3","C3C3",
-         "C3B4","C3C4","C3B5","C3C5","C4B2","C4C2","C4B3","C4C3",
-         "C4B4","C4C4","C4B5","C4C5",
-         "C5B2","C5C2","C5B3","C5C3",
-         "C5B4","C5C4","C5B5","C5C5",
-         "C6B2","C6C2","C6B3","C6C3",
-         "C6B4","C6C4","C6B5","C6C5"
+ID <- c(
+  "C1B3","C1C3",
+  "C1B4","C1C4",
+  "C1B5","C1C5",
+  "C2B2","C2C2","C2B3","C2C3",
+  "C2B4","C2C4","C2B5","C2C5",
+  "C3B2","C3C2","C3B3","C3C3",
+  "C3B4","C3C4","C3B5","C3C5",
+  "C4B2","C4C2","C4B3","C4C3",
+  "C4B4","C4C4","C4B5","C4C5",
+  "C5B2","C5C2","C5B3","C5C3",
+  "C5B4","C5C4","C5B5","C5C5",
+  "C6B2","C6C2","C6B3","C6C3",
+  "C6B4","C6C4","C6B5","C6C5",
+  "C6B6","C6C6",
+  "C6B7","C6C7",
+  "C6D2","C6E2",
+  "C6D3","C6E3","C6D4","C6D4",
+  "C7B2","C7C2","C7B3","C7C3",
+  "C7B4","C7C4","C7B5","C7C5","C8B2","C8B3","C8B4","C8B5"
 )
 
 parasitemiascrudas <- c(
@@ -146,7 +155,7 @@ parasitemiascrudas <- c(
   # C6D3
   1.84,2.9,4.05,6,5.09,0,4.4,0,0,
   # C6E3
-  2.25,3.25,4.15,4.4,3.79,4.55,0,0,
+  2.25,3.25,4.15,4.4,3.81,3.79,4.55,0,0,
   # C6D4
   1.3,2.2,3.9,5.3,4.8,0,4.8,0,0,
   # C6E4
@@ -179,11 +188,12 @@ parasitemiascrudas <- c(
   1.7,3.25,0,0,0,0,0,0,0
 )
 
+### Confirmando que los datos experimentales estan bien registrados
 for (i in 1:length(ID)) {
-  cat("Iteración:", i, "\n")
-  
-  print(parasitemiascrudas[1+(9*(i-1)),9+(9*(i-1))])
-  
+  inicio <- 1 + 9 * (i - 1)
+  fin <- 9 * i
+  cat("Iteración:", i, "| Elementos:", inicio, "-", fin, "\n")
+  print(parasitemiascrudas[inicio:fin])
   readline("Presiona Enter para continuar...")
 }
 
@@ -427,7 +437,7 @@ cultivo <- data.frame(
   
   Tiempo = rep(c(
     48,72,96,120,144,168,192,216,240
-  ), times = 50),
+  ), times = 68),
   
   Parasitemia = c(
     # C1B3
@@ -563,7 +573,7 @@ cultivo <- data.frame(
     # C6D3
     1.84,2.9,4.05,6,5.09,0,4.4,0,0,
     # C6E3
-    2.25,3.25,4.15,4.4,3.79,4.55,0,0,
+    2.25,3.25,4.15,4.4,3.81,3.79,4.55,0,0,
     # C6D4
     1.3,2.2,3.9,5.3,4.8,0,4.8,0,0,
     # C6E4
