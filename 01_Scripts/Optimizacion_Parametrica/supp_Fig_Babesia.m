@@ -2,6 +2,11 @@ clear all
 close all
 clc
 
+Datos_Exp_MeanIni = readmatrix('Datos_Exp_MeanIni.csv');
+
+%% Guardar archivo MATLAB
+
+save('Datos_Exp_MeanIni.mat','Datos_Exp_MeanIni');
 load('Datos_Exp_MeanIni')
 
 

@@ -705,7 +705,11 @@ cultivoIni <- data.frame(
     "C6B2","C6C2","C6B3","C6C3",
     "C6B4","C6C4","C6B5","C6C5",
     "C6B6","C6C6",
-    "C6B7","C6C7"
+    "C6B7","C6C7",
+    "C6D2","C6E2",
+    "C6D3","C6E3","C6D4","C6D4",
+    "C7B2","C7C2","C7B3","C7C3",
+    "C7B4","C7C4","C7B5","C7C5","C8B2","C8B3","C8B4","C8B5"
   ), each = 11),
   
   Suero = rep(c(
@@ -723,14 +727,19 @@ cultivoIni <- data.frame(
     20,20,20,20,
     20,20,20,20,
     20,20,
-    20,20
+    20,20,
+    20,20,
+    20,20,20,20,
+    20,20,20,20,
+    20,20,20,20,20,20,20,20
+    
   ), each = 11),
   
   
   
   Tiempo = rep(c(
     0,24,48,72,96,120,144,168,192,216,240
-  ), times = 50),
+  ), times = 68),
   
   Parasitemia = c(
     # C1B3
@@ -867,7 +876,59 @@ cultivoIni <- data.frame(
     # Este grupo fue subcultivado desde el dia 7 de C6B6 en 1:4. 5.95/4
     1.4875,0,1.75,2.29,3.25,4.3,4.8,3.56,0,0,0,
     # C6C7
-    1.4875,0,1.35,2.09,3.45,4.44,3.9,2.34,0,0,0
+    1.4875,0,1.35,2.09,3.45,4.44,3.9,2.34,0,0,0,
+    
+    # C6D2
+    # Este grupo fue subcultivado desde el dia 7 de C6B7 en 1:4. 3.56/4
+    0.89,0,0,0,0,0,4.5,0,0,0,0,
+    # C6E2
+    0.89,0,0,0,0,0,6.09,0,0,0,0,
+    
+    # C6D3
+    # Este grupo fue subcultivado desde el dia 6 de C6D2 en 1:4. 4.5/4
+    1.125,0,1.84,2.9,4.05,6,5.09,0,4.4,0,0,
+    # C6E3
+    # Este grupo fue subcultivado desde el dia 6 de C6E2 en 1:4. 6.09/4
+    1.5225,0,2.25,3.25,4.15,4.4,3.81,3.79,4.55,0,0,
+    # C6D4
+    # Este grupo fue subcultivado desde el dia 6 de C6D2 en 1:4. 4.5/4
+    1.125,0,1.3,2.2,3.9,5.3,4.8,0,4.8,0,0,
+    # C6E4
+    # Este grupo fue subcultivado desde el dia 6 de C6E2 en 1:4. 6.09/4
+    1.5225,0,2.75,2.84,2.25,5.05,6.59,2.9,3.75,0,0,
+    
+    # C7B2
+    # Este grupo fue subcultivado desde el dia 8 de C6D3 en 1:4. 4.4/4
+    1.1,0,0.94,2.95,4.34,4.09,5.5,0,0,0,0,
+    # C7C2
+    # Este grupo fue subcultivado desde el dia 8 de C6E3 en 1:4. 4.55/4
+    1.1375,0,1.35,2.34,2.4,2.4,5.8,3.25,0,0,0,
+    # C7B3
+    # Este grupo fue subcultivado desde el dia 8 de C6D3 en 1:4. 4.4/4
+    1.1,0,1.45,2.45,3.34,4.34,5.09,3.9,0,0,0,
+    # C7C3
+    # Este grupo fue subcultivado desde el dia 8 de C6E3 en 1:4. 4.55/4
+    1.1375,0,1.54,2.04,3.9,5,5.84,3.75,0,0,0,
+    
+    # C7B4
+    # Este grupo fue subcultivado desde el dia 7 de C7B3 en 1:4, 3.9/4
+    0.975,0,1.54,2.95,0,0,0,0,0,0,0,
+    # C7C4
+    0.975,0,2.15,2.95,0,0,0,0,0,0,0,
+    # C7B5
+    0.975,0,2.09,2.95,0,0,0,0,0,0,0,
+    # C7C5
+    0.975,0,2.29,2.95,0,0,0,0,0,0,0,
+    # C8B2
+    # Este grupo fue ajustada su parasitemia inicial.
+    0.2,0,1.04,2.7,0,0,0,0,0,0,0,
+    # C8B3
+    0.5,0,1.29,2.65,0,0,0,0,0,0,0,
+    # C8B4
+    0.8,0,2.45,0,0,0,0,0,0,0,0,
+    # C8B5
+    1,0,1.7,3.25,0,0,0,0,0,0,0
+    
   )
 )
 
@@ -1199,5 +1260,7 @@ datosbb2 <- data.frame(
 )
 
 write.csv(datosbb, file = "03_Data/Datos_Exp_MeanIni.csv")
+write.csv(datosbb, file = "01_Scripts/Optimizacion_Parametrica/Datos_Exp_MeanIni.csv")
 write.csv(datosbb2, file = "03_Data/Datos_Exp_Mean.csv")
+write.csv(datosbb2, file = "01_Scripts/Optimizacion_Parametrica/Datos_Exp_Mean.csv")
  

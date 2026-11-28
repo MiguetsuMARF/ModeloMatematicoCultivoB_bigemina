@@ -6,7 +6,7 @@ tic
 
 pro = pro_Create();
 
-Nominal_parameters=[3.3.*(10.^-8), 20, 0.01, 4, 2, 2.*(10.^2), 9.*(10.^8), 1.*(10.^7)] 
+Nominal_parameters=[2.9165e-05, 19.4943, 0.037793, 1.784, 1.784, 0.10025, 8.0*10^5, 1.*(10.^7)] 
 
 
 pro = pro_AddInput(pro, @()pdf_Sobol([Nominal_parameters(1)*0.05 Nominal_parameters(1)*50]), 'beta');
@@ -39,27 +39,30 @@ parameter_names = {'beta','muB','muE','muI','rho','B0','E0','I0'};
 
 [sorted_sotols, index_sorted_sotols]=sort(abs(sensitivity_indexes_vector),'descend');
 
+Sobol_sorted = sensitivity_indexes_vector(index_sorted_sotols);
+
 figure;
-bar(abs(sensitivity_indexes_vector(index_sorted_sotols)));
+bar(Sobol_sorted);
+
 ylabel('Sobol sensitivity indices');
 xlabel('Parameters');
-%set(gcf, 'Position', [100 100 300 300]); 
-%axis square
-set(gca,'XTick', [1:8],'XTickLabel',parameter_names((index_sorted_sotols)))
-xlim([0,9]);
+set(gca, 'XTick', 1:8,'XTickLabel', parameter_names(index_sorted_sotols));
+xlim([0 9]);
+yline(0, 'k-', 'LineWidth', 1);
+ylim([min(Sobol_sorted)*1.15, max(Sobol_sorted)*1.15]);
 
 Sfast = GSA_FAST_GetSi(pro);
 
 [sorted_eFAST, index_sorted_eFAST]=sort(abs(Sfast),'descend');
-
+eFAST_sorted = Sfast(index_sorted_eFAST);
 figure;
-bar((Sfast(index_sorted_eFAST)));
+bar(eFAST_sorted);
 ylabel('eFAST sensitivity indices');
 xlabel('Parameters');
-%set(gcf, 'Position', [100 100 300 300]); 
-%axis square
-set(gca,'XTick', [1:8],'XTickLabel',parameter_names(index_sorted_eFAST))
-xlim([0, 9]);
+set(gca, 'XTick', 1:8,'XTickLabel', parameter_names(index_sorted_eFAST));
+xlim([0 9]);
+yline(0, 'k-', 'LineWidth', 1);
+ylim([min(eFAST_sorted)*1.15, max(eFAST_sorted)*1.15]);
 
 %% Figuras condiciones iniciales
 
