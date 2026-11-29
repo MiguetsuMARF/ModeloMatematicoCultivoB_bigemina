@@ -48,8 +48,9 @@ ylabel('Sobol sensitivity indices');
 xlabel('Parameters');
 set(gca, 'XTick', 1:8,'XTickLabel', parameter_names(index_sorted_sotols));
 xlim([0 9]);
-yline(0, 'k-', 'LineWidth', 1);
-ylim([min(Sobol_sorted)*1.15, max(Sobol_sorted)*1.15]);
+yline(0, 'k-', 'LineWidth', 1.2);
+limite = max(abs(Sobol_sorted))*1.15;
+ylim([-limite limite]);
 
 Sfast = GSA_FAST_GetSi(pro);
 
@@ -62,84 +63,155 @@ xlabel('Parameters');
 set(gca, 'XTick', 1:8,'XTickLabel', parameter_names(index_sorted_eFAST));
 xlim([0 9]);
 yline(0, 'k-', 'LineWidth', 1);
-ylim([min(eFAST_sorted)*1.15, max(eFAST_sorted)*1.15]);
+limiteE = max(abs(eFAST_sorted))*1.15;
+ylim([-limiteE limiteE]);
 
 %% Figuras condiciones iniciales
 
 idx_IC = 6:8;
 
+% SOBOL
+
+[~, orden_IC] = sort(abs(sensitivity_indexes_vector(idx_IC)), 'descend');
+
+Sobol_IC = sensitivity_indexes_vector(idx_IC(orden_IC));
+nombres_IC = parameter_names(idx_IC(orden_IC));
+
 figure;
-Sobol_IC = abs(sensitivity_indexes_vector(idx_IC));
 b = bar(Sobol_IC);
 b.FaceColor = 'flat';
-b.CData(1,:) = [0.2 0.5 0.8];
-b.CData(2,:) = [0.3 0.7 0.4];
-b.CData(3,:) = [0.9 0.5 0.2];
-set(gca,'XTick',1:3,'XTickLabel',parameter_names(idx_IC));
+colores = [
+    0.2 0.5 0.8;
+    0.3 0.7 0.4;
+    0.9 0.5 0.2
+];
+b.CData = colores(orden_IC,:);
+set(gca,'XTick',1:3,'XTickLabel',nombres_IC);
 ylabel('Indice de sensibilidad de SOBOL');
 xlabel('Parametro');
 title('Sensibilidad de condiciones iniciales INDICE SOBOL');
 xlim([0 4]);
+yline(0, 'k-', 'LineWidth', 1.2);
+limite = max(abs(Sobol_IC))*1.15;
+ylim([-limite limite]);
+
 for i = 1:3
-    text(i,Sobol_IC(i),sprintf('%.4f',Sobol_IC(i)),'HorizontalAlignment','center','VerticalAlignment','bottom');
+    if Sobol_IC(i) >= 0
+        posicion = 'bottom';
+    else
+        posicion = 'top';
+    end
+    text(i,Sobol_IC(i),sprintf('%.4f',Sobol_IC(i)), ...
+        'HorizontalAlignment','center', ...
+        'VerticalAlignment',posicion);
 end
+
+
+% eFAST
 
 Sfast = GSA_FAST_GetSi(pro);
 
+[~, orden_IC] = sort(abs(Sfast(idx_IC)), 'descend');
+
+eFAST_IC = Sfast(idx_IC(orden_IC));
+nombres_IC = parameter_names(idx_IC(orden_IC));
+
 figure;
-eFAST_IC = abs(Sfast(idx_IC));
 b = bar(eFAST_IC);
 b.FaceColor = 'flat';
-b.CData(1,:) = [0.2 0.5 0.8];
-b.CData(2,:) = [0.3 0.7 0.4];
-b.CData(3,:) = [0.9 0.5 0.2];
-set(gca,'XTick',1:3,'XTickLabel',parameter_names(idx_IC));
+b.CData = colores(orden_IC,:);
+set(gca,'XTick',1:3,'XTickLabel',nombres_IC);
 ylabel('eFAST Indice de sensibilidad');
 xlabel('Parametro');
 title('Sensibilidad de condiciones iniciales INDICE eFAST');
 xlim([0 4]);
+yline(0, 'k-', 'LineWidth', 1.2);
+limite = max(abs(eFAST_IC))*1.15;
+ylim([-limite limite]);
+
 for i = 1:3
-    text(i,eFAST_IC(i),sprintf('%.4f',eFAST_IC(i)),'HorizontalAlignment','center','VerticalAlignment','bottom');
+    if eFAST_IC(i) >= 0
+        posicion = 'bottom';
+    else
+        posicion = 'top';
+    end
+    text(i,eFAST_IC(i),sprintf('%.4f',eFAST_IC(i)), ...
+        'HorizontalAlignment','center', ...
+        'VerticalAlignment',posicion);
 end
 
 %% Figuras PARAMETROS
 
 idx_IC = 1:5;
 
+% SOBOL 
+
+[~, orden_IC] = sort(abs(sensitivity_indexes_vector(idx_IC)), 'descend');
+
+Sobol_IC = sensitivity_indexes_vector(idx_IC(orden_IC));
+nombres_IC = parameter_names(idx_IC(orden_IC));
+
 figure;
-Sobol_IC = abs(sensitivity_indexes_vector(idx_IC));
 b = bar(Sobol_IC);
 b.FaceColor = 'flat';
-b.CData(1,:) = [0.2 0.5 0.8];
-b.CData(2,:) = [0.3 0.7 0.4];
-b.CData(3,:) = [0.9 0.5 0.2];
-b.CData(4,:) = [0.5 0.5 0.1];
-b.CData(5,:) = [0.1 0.5 0.5];
-set(gca,'XTick',1:7,'XTickLabel',parameter_names(idx_IC));
+colores = [
+    0.2 0.5 0.8;
+    0.3 0.7 0.4;
+    0.9 0.5 0.2;
+    0.5 0.5 0.1;
+    0.1 0.5 0.5
+];
+b.CData = colores(orden_IC,:);
+set(gca,'XTick',1:5,'XTickLabel',nombres_IC);
 ylabel('Indice de sensibilidad de SOBOL');
 xlabel('Parametro');
 title('Sensibilidad de parametros INDICE SOBOL');
 xlim([0 6]);
+yline(0, 'k-', 'LineWidth', 1.2);
+limite = max(abs(Sobol_IC))*1.15;
+ylim([-limite limite]);
+
 for i = 1:5
-    text(i,Sobol_IC(i),sprintf('%.4f',Sobol_IC(i)),'HorizontalAlignment','center','VerticalAlignment','bottom');
+    if Sobol_IC(i) >= 0
+        posicion = 'bottom';
+    else
+        posicion = 'top';
+    end
+    text(i,Sobol_IC(i),sprintf('%.4f',Sobol_IC(i)), ...
+        'HorizontalAlignment','center', ...
+        'VerticalAlignment',posicion);
 end
+
+
+% eFAST
 
 Sfast = GSA_FAST_GetSi(pro);
 
+[~, orden_IC] = sort(abs(Sfast(idx_IC)), 'descend');
+
+eFAST_IC = Sfast(idx_IC(orden_IC));
+nombres_IC = parameter_names(idx_IC(orden_IC));
+
 figure;
-eFAST_IC = abs(Sfast(idx_IC));
 b = bar(eFAST_IC);
 b.FaceColor = 'flat';
-b.CData(1,:) = [0.2 0.5 0.8];
-b.CData(2,:) = [0.3 0.7 0.4];
-b.CData(3,:) = [0.9 0.5 0.2];
-b.CData(4,:) = [0.5 0.5 0.1];
-b.CData(5,:) = [0.1 0.5 0.5];
-set(gca,'XTick',1:7,'XTickLabel',parameter_names(idx_IC));
+b.CData = colores(orden_IC,:);
+set(gca,'XTick',1:5,'XTickLabel',nombres_IC);
 ylabel('eFAST Indice de sensibilidad');
 xlabel('Parametro');
-title('Sensibilidad de condiciones iniciales INDICE eFAST');
+title('Sensibilidad de parametros INDICE eFAST');
 xlim([0 6]);
+yline(0, 'k-', 'LineWidth', 1.2);
+limite = max(abs(eFAST_IC))*1.15;
+ylim([-limite limite]);
+
 for i = 1:5
-    text(i,eFAST_IC(i),sprintf('%.4f',eFAST_IC(i)),'HorizontalAlignment','center','VerticalAlignment','bottom');
+    if eFAST_IC(i) >= 0
+        posicion = 'bottom';
+    else
+        posicion = 'top';
+    end
+    text(i,eFAST_IC(i),sprintf('%.4f',eFAST_IC(i)), ...
+        'HorizontalAlignment','center', ...
+        'VerticalAlignment',posicion);
 end

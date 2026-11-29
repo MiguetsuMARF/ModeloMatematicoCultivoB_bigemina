@@ -40,7 +40,7 @@ nulclina_E = eq2 == 0;
 nulclina_I = eq3 == 0;
 
 params = struct( ...
-'beta', 3.3.*(10.^-8),'rho', 2, 'muB', 20, 'muE', 0.01, 'muI', 4);
+'beta', 0.002,'rho', 3, 'muB', 0.1, 'muE', 0.002, 'muI', 0.2);
 
 eq1_num = subs(eq1, params);
 eq2_num = subs(eq2, params);
@@ -152,11 +152,11 @@ equil = [Bsol Esol Isol];
 
 disp(equil)
 
-beta = 3.3.*(10.^-8);
-rho = 2;
-muB = 20;
-muE = 0.01;
-muI = 4;
+beta = 0.002;
+rho = 3;
+muB = 0.1;
+muE = 0.002;
+muI = 0.2;
 
 F = @(x) [
     rho.*muI.*x(3) - beta.*x(1).*x(2) - muB.*x(1);
@@ -203,11 +203,11 @@ eigenvalues_eq2
 
 %%
 
-beta = 3.3.*(10.^-8);
-rho = 2;
-muB = 20;
-muE = 0.01;
-muI = 4;
+beta = 0.002;
+rho = 3;
+muB = 0.1;
+muE = 0.002;
+muI = 0.2;
 
 F = @(x) [
     rho.*muI.*x(3) - beta.*x(1).*x(2) - muB.*x(1);
@@ -230,7 +230,7 @@ plot3(x(:,1),x(:,2),x(:,3),'LineWidth',2)
 [t,x] = ode45(ode,[0 30],[0.1 0.1 0.12]);
 plot3(x(:,1),x(:,2),x(:,3),'r')
 
-[t,x] = ode45(ode,[0 30],[10 100 600]);
+[t,x] = ode45(ode,[0 30],[10 100 500]);
 plot3(x(:,1),x(:,2),x(:,3),'g')
 
 [t,x] = ode45(ode,[0 30],[70 500 10]);
